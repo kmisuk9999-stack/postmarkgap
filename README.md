@@ -14,6 +14,7 @@ level security, and email sign-in.
 - Live app: `LIVE_URL`
 - Repository: https://github.com/kmisuk9999-stack/postmarkgap
 - Demo video: `VIDEO_URL`
+- Agent Toolkit evidence: [docs/agent-toolkit/README.md](docs/agent-toolkit/README.md)
 
 > **About the name.** This project was first called *CancelBy*. On 2026-12-26 we found an existing
 > subscription-tracking service at `cancelby.net` — same category, same problem space — so the
