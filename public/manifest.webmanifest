@@ -1,0 +1,23 @@
+{
+  "name": "PostmarkGap — plan to act by, not the renewal date",
+  "short_name": "PostmarkGap",
+  "description": "Works out the day to act before a subscription, membership or auto-renewing contract renews, compares five ways to send the notice, drafts it, and checks what you can still do after a renewal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F2EDE3",
+  "theme_color": "#C9421A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
