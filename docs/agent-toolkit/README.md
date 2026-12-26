@@ -3,65 +3,67 @@
 Competition requirement: **evidence that the AWS Agent Toolkit with the Amplify skill was installed
 and used to build the app.**
 
-**Status of this file: template, awaiting the first deploy.** Every slot written as
-`<<AFTER-DEPLOY: ...>>` is filled in the commit made right after the first `aws amplifygen3 deploy`
-(preview, `db lint`, production). Nothing is filled in advance. A slot that still reads
-`<<AFTER-DEPLOY ...>>` means the command behind it has not been run yet, so it is not evidence.
-Before submission, `grep -n "AFTER-DEPLOY" docs/agent-toolkit/README.md` must print nothing.
+**Status of this file (2026-12-27): first deployment recorded, made from the AWS Amplify Gen 3
+console, not with the AWS CLI.** The production app is live at https://postmarkgap.amplify.app.
+The deployment session had no `aws` CLI, so the Agent Toolkit skill was not installed or loaded and
+no `aws amplifygen3` or `aws agent-toolkit` command was run. Every such item below is marked
+"not run" with **`requires local aws CLI v2.44.8+`**. What the console and the live site did show
+is recorded as measured. No command output is invented.
 
 ## 1. Summary
 
 | Item | Recorded value |
 | --- | --- |
-| Date and time (Asia/Seoul) | `<<AFTER-DEPLOY: YYYY-MM-DD HH:MM KST>>` |
-| AWS CLI | `<<AFTER-DEPLOY: output of aws --version>>` |
-| Region | `<<AFTER-DEPLOY: region used for amplifygen3, e.g. us-east-1>>` |
-| Skill | `aws-amplify` `<<AFTER-DEPLOY: version shown by the installer, e.g. v1>>` |
-| Coding agent that loaded the skill | `<<AFTER-DEPLOY: agent name and version>>` |
-| Install command | `aws agent-toolkit add-skill --skill-name aws-amplify` |
-| Task the skill was used for | `<<AFTER-DEPLOY: one line, e.g. lint the migration and deploy preview and production>>` |
-| Commit(s) produced | `<<AFTER-DEPLOY: commit hash and subject>>` |
+| Date and time (Asia/Seoul) | 2026-12-27 05:09 KST deployment created; 05:12 KST deployment complete; live checks through 05:20 KST |
+| AWS CLI | not installed in this session; `aws --version` not run (`requires local aws CLI v2.44.8+`) |
+| Region | `us-east-1` (from the console URL) |
+| Skill | `aws-amplify` not installed in this session; `aws agent-toolkit add-skill` not run (`requires local aws CLI v2.44.8+`) |
+| Coding agent that loaded the skill | none; the deployment was made in the AWS Amplify Gen 3 console through its GitHub connection |
+| Install command | `aws agent-toolkit add-skill --skill-name aws-amplify` (not run; `requires local aws CLI v2.44.8+`) |
+| Task the skill was used for | not used; console deployment of GitHub `kmisuk9999-stack/postmarkgap`, branch `main`, with "add database and auth" checked |
+| Commit(s) produced | no commit from a skill session; the deployed build is commit `6b9b6fb` (`docs: Agent Toolkit evidence template (slots filled after the first deploy)`) |
 
 ## 2. Install output (redacted)
 
-Paste the real terminal output. Mask the AWS account ID, ARNs, e-mail addresses, home-directory
-usernames and any token.
+Not captured: no CLI was available in the deployment session, so there is no terminal output to
+paste. All three commands below are not run and require local aws CLI v2.44.8+.
 
 ```text
 $ aws --version
-<<AFTER-DEPLOY: aws-cli/2.x.y ...>>
+not run: requires local aws CLI v2.44.8+
 
 $ aws agent-toolkit add-skill --skill-name aws-amplify
-<<AFTER-DEPLOY: actual output of the installer; mask account ID / ARN / e-mail as [redacted]>>
+not run: requires local aws CLI v2.44.8+ and the AWS Agent Toolkit
 
 $ aws agent-toolkit list-installed-skills
-<<AFTER-DEPLOY: actual output of the list command>>
+not run: requires local aws CLI v2.44.8+
 ```
 
 ## 3. Skill loaded by the agent
 
-Screenshot: `docs/agent-toolkit/skill-loaded.png` (added in the fill-in commit).
-
-`<<AFTER-DEPLOY: embed the screenshot here as ![agent loading the aws-amplify skill](skill-loaded.png) and write one caption line: which agent, which session and what on screen shows the aws-amplify skill being read>>`
+Not captured: no coding agent and no `aws-amplify` skill were loaded in this session, so there is
+no `skill-loaded.png` screenshot in this folder. The console showed a button to sync app content
+with coding agents and a link to the AWS Agent Toolkit; using them requires a local AWS CLI
+v2.44.8 or later.
 
 ## 4. Prompts and commands
 
-Record the prompt text as it was actually sent, and the commands the agent ran. If the wording
-differs from the task line, the recorded text wins.
+None of the three tasks was run through the CLI or a coding agent. Row 3 records what the console
+deployment and the live checks did produce.
 
 | # | Task | Prompt sent to the agent (verbatim) | Commands the agent ran | Result |
 | --- | --- | --- | --- | --- |
-| 1 | Check the migration | `<<AFTER-DEPLOY: prompt 1>>` | `<<AFTER-DEPLOY: e.g. aws amplifygen3 db lint --env preview --fail-on error>>` | `<<AFTER-DEPLOY: exit code and what db lint reported>>` |
-| 2 | Deploy preview | `<<AFTER-DEPLOY: prompt 2>>` | `<<AFTER-DEPLOY: e.g. aws amplifygen3 deploy>>` | `<<AFTER-DEPLOY: preview URL, build result>>` |
-| 3 | Deploy production and run the two-account test | `<<AFTER-DEPLOY: prompt 3>>` | `<<AFTER-DEPLOY: e.g. aws amplifygen3 deploy --env production, aws amplifygen3 app get --app postmarkgap>>` | `<<AFTER-DEPLOY: production URL, two-account result, signed-out 401/42501 result>>` |
+| 1 | Check the migration | not run; no coding-agent or skill session | `aws amplifygen3 db lint --env preview --fail-on error` not run (`requires local aws CLI v2.44.8+`) | No `db lint` output exists. The console deployment applied `20261226090000_create_contracts.sql` instead: the migration step succeeded in 22 s and reported `row level security auto-enabled on public.contracts` |
+| 2 | Deploy preview | not run; no coding-agent or skill session | `aws amplifygen3 deploy` not run (`requires local aws CLI v2.44.8+`) | No preview environment was created; the console deployment went to the `production` environment |
+| 3 | Deploy production and run the two-account test | not run through the CLI; deployed in the AWS Amplify Gen 3 console with repository `kmisuk9999-stack/postmarkgap`, branch `main`, "add database and auth" checked, "Create and deploy" | `aws amplifygen3 deploy --env production` and `aws amplifygen3 app get --app postmarkgap` not run (`requires local aws CLI v2.44.8+`). Instead: console deployment `powgukjfq1`; `curl` against https://postmarkgap.amplify.app and https://postmarkgap.backend.amplify.app/rest/rpc/ping; signed-out `GET /rest/contracts`; two-account test through the live backend | Deployment succeeded: 22 s migration, 6 s build, 1 s deploy (32 s total), app state live at https://postmarkgap.amplify.app. `GET /` returned HTTP 200; `GET /rest/rpc/ping` returned `1`; signed-out `GET /rest/contracts` returned HTTP 401 with `42501` (permission denied). Two-account test: account B read none of account A's rows, and B's insert carrying A's `owner_id` was refused with HTTP 409 `WRITE_CONFLICT`; account A's own row read back through the API (HTTP 200) and was deleted afterwards (HTTP 204) |
 
 ## 5. Commit produced and what was verified
 
 | Item | Recorded value |
 | --- | --- |
-| Commit | `<<AFTER-DEPLOY: hash and subject of the commit made in the skill session, or "no code change needed">>` |
-| Files changed | `<<AFTER-DEPLOY: list, or "evidence file only">>` |
-| Verified | `<<AFTER-DEPLOY: db lint exit code; preview and production URL load signed out; account A / account B isolation; signed-out /rest/contracts returns 401/42501; aws amplifygen3 app get usage and Last used>>` |
+| Commit | no code change from a skill session; deployed build `6b9b6fb` `docs: Agent Toolkit evidence template (slots filled after the first deploy)` |
+| Files changed | none by the deployment; this evidence file is updated in a later documentation commit |
+| Verified | Production URL loads signed out (HTTP 200, CloudFront); built bundle contains the injected backend URL and publishable key; signed-out `/rest/contracts` returns 401/42501; account A / account B isolation; B's write with A's `owner_id` refused with 409 `WRITE_CONFLICT`; `/rest/rpc/ping` returns `1`; keep-alive workflow `active`, repository variables set and manual run 52002640505 passed both steps; console 24-hour metrics: 17 requests, 0% web error rate, 8.9 MB database storage. Not verified: `aws amplifygen3 db lint` (not run, `requires local aws CLI v2.44.8+`), preview environment (none created), `aws amplifygen3 app get` usage and Last used (not run, `requires local aws CLI v2.44.8+`) |
 
 ## 6. What is masked in this folder
 
@@ -75,3 +77,10 @@ differs from the task line, the recorded text wins.
 
 - [Deploy with AI coding agents (AWS Amplify)](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html)
 - [`aws agent-toolkit add-skill` reference](https://docs.aws.amazon.com/cli/latest/reference/agent-toolkit/add-skill.html)
+
+## Next step to complete the CLI evidence
+
+On a machine with AWS CLI v2.44.8 or later (it includes `aws amplifygen3`), run
+`aws agent-toolkit add-skill --skill-name aws-amplify`, then `aws amplifygen3 db lint`,
+`aws amplifygen3 app get --app postmarkgap`, and replace the "not run" entries above with their
+real output (masking account IDs, ARNs, e-mail addresses and tokens).

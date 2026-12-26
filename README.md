@@ -11,7 +11,7 @@ Built for the **AWS Amplify your Ideas Competition** (`#AWSAmplifyCompetition`),
 **#daily-life-enhancement**, on AWS Amplify (Gen 3): static hosting, a Postgres data API with row
 level security, and email sign-in.
 
-- Live app: `LIVE_URL`
+- Live app: https://postmarkgap.amplify.app
 - Repository: https://github.com/kmisuk9999-stack/postmarkgap
 - Demo video: `VIDEO_URL`
 - Agent Toolkit evidence: [docs/agent-toolkit/README.md](docs/agent-toolkit/README.md)
@@ -193,6 +193,11 @@ those two values through `define`. Without them the app runs in guest mode.
 the same browser → B sees none of A's rows; B uploads the same client id as A → both rows exist
 (composite key). Signed-out requests to `/rest/contracts` return 401/42501.
 
+The production deployment of 27 December 2026 was made from the Amplify console's GitHub
+connection to `main` rather than with the CLI below (the deployment session had no `aws`
+binary). The `aws amplifygen3` commands above are the documented CLI path and were not run for
+that deployment; see "Live deployment" under Verification for what was measured.
+
 ## Verification (this build, 2026-12-26)
 
 - `npm test`: **11 files, 108 tests passing** — dates, holidays (KR 2026/2027 substitutes, UK,
@@ -210,8 +215,38 @@ the same browser → B sees none of A's rows; B uploads the same client id as A 
   checklist tick survives reload; Add preview shows the 5-channel strip, Apr 6 and the forward
   check; saving adds a personal (non-example) contract; "Start my own" removes examples and keeps
   the personal contract; static HTML (no JS) has the `h1` and worked example.
-- Rate-limit / offline / backend sync paths are implemented with typed errors but were **not**
-  exercised against a live Amplify backend in this run (no deployment was performed here).
+- Rate-limit and offline messages are implemented with typed errors but were not exercised in
+  the local runs above. Cloud sign-in, upsert and row level security were exercised against the
+  live backend after deployment (see "Live deployment" below).
+
+### Live deployment (2026-12-27)
+
+- Deployed to AWS Amplify Gen 3 (`us-east-1`) on 27 December 2026 from the Amplify console's
+  GitHub connection to `main` (commit `6b9b6fb`; deployment `powgukjfq1`; source, a 22 s
+  migration of `20261226090000_create_contracts.sql`, a 6 s build and a 1 s deploy, 32 s
+  total). The app is live at https://postmarkgap.amplify.app with backend
+  https://postmarkgap.backend.amplify.app. Because the deployment session had no `aws` CLI,
+  `aws amplifygen3 deploy` and `aws amplifygen3 db lint` were not run and there is no `db lint`
+  output.
+- `GET https://postmarkgap.amplify.app/` returned HTTP 200 (CloudFront) and the built JS bundle
+  contained the injected backend URL and publishable key, so account sync is on in the build.
+  `GET /rest/rpc/ping` returned `1`; a signed-out `GET /rest/contracts` returned HTTP 401 with
+  `42501` (permission denied), as intended.
+- On the live site (Chrome, 1920×1080): the board rendered the 8 example contracts; Example B
+  opened with "Way out open" (13 days left, until Sat, Jan 9, 2027); Settings showed the sync
+  form; no console errors while moving Board → Detail → Settings → Board → Add.
+- Two-account test on the live backend: account A signed up in Settings, added one contract,
+  and the row read back through the REST API with A's `owner_id`. Account B (separate session)
+  read an empty list, and an insert carrying A's `owner_id` was refused with HTTP 409
+  `WRITE_CONFLICT` (row level security). The test row was deleted (HTTP 204) afterwards; the
+  two test accounts remain in the auth table.
+- The `keepalive` workflow is `active`, its repository variables (`SITE_URL`, `BACKEND_URL`,
+  `PUBLISHABLE_KEY`) are set, and manual run
+  [52002640505](https://github.com/kmisuk9999-stack/postmarkgap/actions/runs/52002640505)
+  passed the `Site answers` and `Backend answers` steps.
+- Console metrics, 24 hours after launch: 17 requests, 0% web error rate, TTFB p99 536.8 ms,
+  8.9 MB database storage. The 12.5% database error rate came from the signed-out 401 and the
+  RLS-refused 409 probes above.
 
 ## What it does not do
 
@@ -225,9 +260,11 @@ the same browser → B sees none of A's rows; B uploads the same client id as A 
   calendar feed (no Lambda/SAM stack).
 - Sync uses `updated_at` last-write-wins plus tombstones-free hard delete; a delete made offline on
   one device can reappear from another device's stale copy. No conflict UI beyond a refetch.
-- The GitHub repository is public. The deployment URL, Builder Center article and demo video are
-  **not published yet** and remain placeholders above. The Amplify back end has not been deployed
-  or linted here.
+- The GitHub repository is public and the app is live at https://postmarkgap.amplify.app
+  (deployed 27 December 2026; see "Live deployment" above). The Builder Center article and demo
+  video are **not published yet**; the video link is still a placeholder above. The backend was
+  deployed from the Amplify console, not with the CLI, so `aws amplifygen3 db lint` has not been
+  run.
 
 ## Cost
 
